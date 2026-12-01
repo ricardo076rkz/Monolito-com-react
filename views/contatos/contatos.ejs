@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-br">
+
+<%- include("includes/headers"); %>
+
+<body>
+    <%- include("includes/navbar"); %>
+    
+    <div class="container">
+        <%- include("includes/alerts"); %>
+
+        <h1>Contatos</h1>
+
+        <a class="btn btn-primary" href="/contatos/novo" role="button">Novo Contato</a>
+    
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">Nome</th>
+                    <th scope="col">Email</th>
+                    <th scope="col">Data e Hora</th>
+                    <th scope="col">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% contatos.forEach(contato => { %>
+                    <tr>
+                        <td><%= contato.nome %></td>
+                        <td><%= contato.email %></td>
+                        <td><%= contato.createdAt.toLocaleString() %></td>
+                        <td>
+                            <a class="btn btn-sm btn-outline-primary" href="/contatos/<%= contato.id %>/edit" role="button">Editar</a>
+                            <form action="/contatos/<%= contato.id %>/excluir" method="POST" class="d-inline"
+                                onsubmit="return confirm('Deseja realmente excluir este contato?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+    
+    </div>
+
+    <%- include("includes/footer"); %>
+</body>
+
+</html>

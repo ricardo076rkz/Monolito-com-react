@@ -1,0 +1,33 @@
+@baseUrl = http://localhost:3000/api
+@id = 1
+
+### Listar produtos
+GET {{baseUrl}}/produtos
+
+### Buscar produto por id
+GET {{baseUrl}}/produtos/{{id}}
+
+### Criar produto
+POST {{baseUrl}}/produtos
+Content-Type: application/json
+
+{
+    "referencia": "PROVA-01",
+    "descricao": "Teclado USB",
+    "preco": 99.90,
+    "estoque": 10
+}
+
+### Atualizar produto
+PUT {{baseUrl}}/produtos/{{id}}
+Content-Type: application/json
+
+{
+    "referencia": "PROVA-01",
+    "descricao": "Teclado USB ABNT2",
+    "preco": 89.90,
+    "estoque": 8
+}
+
+### Excluir produto
+DELETE {{baseUrl}}/produtos/{{id}}

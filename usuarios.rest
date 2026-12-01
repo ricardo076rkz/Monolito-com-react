@@ -1,0 +1,30 @@
+@baseUrl = http://localhost:3000/api
+@id = 1
+
+### Listar usuarios
+GET {{baseUrl}}/usuarios
+
+### Buscar usuario por id
+GET {{baseUrl}}/usuarios/{{id}}
+
+### Criar usuario
+POST {{baseUrl}}/usuarios
+Content-Type: application/json
+
+{
+    "nome": "Maria Silva",
+    "email": "maria.usuario@email.com",
+    "senha": "senha1234"
+}
+
+### Atualizar usuario (senha opcional)
+PUT {{baseUrl}}/usuarios/{{id}}
+Content-Type: application/json
+
+{
+    "nome": "Maria Silva Souza",
+    "email": "maria.usuario@email.com"
+}
+
+### Excluir usuario
+DELETE {{baseUrl}}/usuarios/{{id}}
